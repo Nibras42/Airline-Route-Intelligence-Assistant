@@ -145,7 +145,22 @@ Nibras Dsouza
 Master's in Software Engineering
 Arizona State University
 
+To view the demo
+assets-> screenshots.
+
 Why this project matters
 
 This project demonstrates how LLMs can be integrated with structured analytics systems to transform natural language queries into grounded insights for real-world domains such as aviation network planning.
+
+Architecture
+
+User Query
+   ↓
+Streamlit Interface
+   ↓
+LLM Tool Router
+   ↓
+Route Analytics Engine
+   ↓
+Structured Response + Visualization
 
