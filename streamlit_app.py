@@ -100,35 +100,39 @@ def apply_custom_styles():
         }
 
         .block-container {
-            padding-top: 1rem !important;
-            padding-bottom: 2rem !important;
-            max-width: 1200px !important;
+            padding-top: 0.5rem !important;
+            padding-bottom: 1.5rem !important;
+            max-width: 1150px !important;
         }
 
         .landing-wrapper {
-            max-width: 1080px;
+            max-width: 980px;
             margin: 0 auto;
             text-align: center;
-            padding-top: 0.2rem;
+            padding-top: 0rem;
         }
 
         .main-title {
-            font-size: 3.1rem;
+            font-size: 2.6rem;
             font-weight: 800;
             color: #f5f7fb;
-            margin-top: 0.3rem;
-            margin-bottom: 0.6rem;
+            margin-top: 0.15rem;
+            margin-bottom: 0.45rem;
             text-align: center;
-            line-height: 1.15;
+            line-height: 1.1;
         }
 
         .main-subtitle {
-            font-size: 1.06rem;
+            font-size: 1rem;
             color: #cdd6e3;
             text-align: center;
-            max-width: 900px;
-            margin: 0 auto 1.8rem auto;
-            line-height: 1.7;
+            max-width: 820px;
+            margin: 0 auto 0.5rem auto;
+            line-height: 1.55;
+        }
+
+        .banner-wrap {
+            margin-bottom: 0.6rem;
         }
 
         .query-card {
@@ -191,10 +195,6 @@ def apply_custom_styles():
             text-align: center;
         }
 
-        .banner-wrap {
-            margin-bottom: 1.2rem;
-        }
-
         div[data-testid="stTextInput"] input {
             border-radius: 14px !important;
         }
@@ -219,16 +219,19 @@ def render_landing_page():
     st.markdown('<div class="landing-wrapper">', unsafe_allow_html=True)
 
     st.markdown('<div class="banner-wrap">', unsafe_allow_html=True)
-    try:
-        st.image("assets/banner.png", width=1100)
-    except Exception:
+    col1, col2, col3 = st.columns([1, 3, 1])
+
+    with col2:
         try:
-            st.image("assets/logo.png", width=220)
+            st.image("assets/banner.png", width=520)
         except Exception:
-            st.markdown(
-                "<div style='text-align:center; font-size:4rem;'>✈️</div>",
-                unsafe_allow_html=True
-            )
+            try:
+                st.image("assets/logo.png", width=200)
+            except Exception:
+                st.markdown(
+                    "<div style='text-align:center; font-size:4rem;'>✈️</div>",
+                    unsafe_allow_html=True
+                )
     st.markdown("</div>", unsafe_allow_html=True)
 
     st.markdown(
@@ -245,8 +248,8 @@ def render_landing_page():
 
     with st.form("landing_query_form", clear_on_submit=False):
         query = st.text_input(
-            "Ask a question",
-            placeholder="Compare PHX-LAX and PHX-SFO"
+            " ",
+            placeholder="Example: Compare PHX-LAX and PHX-SFO"
         )
         submitted = st.form_submit_button("Search")
 
