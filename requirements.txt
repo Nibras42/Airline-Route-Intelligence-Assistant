@@ -1,0 +1,7 @@
+pandas
+fastapi
+uvicorn
+python-dotenv
+openai
+python-dotenv
+streamlit
